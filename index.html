@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2364aa" />
+    <title>Cartoon Feedback Generator</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Comment bank">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cartoon class</p>
+            <h1>Feedback Generator</h1>
+          </div>
+          <div class="actions">
+            <button id="editToggle" type="button" class="secondary">Edit Presets</button>
+            <button id="resetDefaults" type="button" class="secondary">Reset</button>
+            <button id="copyButton" type="button" class="primary">Copy</button>
+          </div>
+        </header>
+
+        <div class="tabs" id="tabs" role="tablist" aria-label="Feedback categories"></div>
+
+        <section class="preset-panel" aria-label="Preset comments">
+          <div id="viewMode"></div>
+          <div id="editMode" class="hidden"></div>
+        </section>
+      </section>
+
+      <section class="output" aria-label="Generated comments">
+        <div class="output-grid">
+          <section class="comment-list">
+            <div class="section-head">
+              <h2>Generated Comments</h2>
+              <button id="clearComments" type="button" class="ghost">Clear</button>
+            </div>
+            <div id="comments"></div>
+          </section>
+
+          <section class="final-message">
+            <div class="section-head">
+              <h2>Final Message</h2>
+              <button id="refreshFinal" type="button" class="ghost">Refresh</button>
+            </div>
+            <div id="headingEditor" class="heading-editor hidden">
+              <label>
+                Opening heading
+                <input id="openingHeading" type="text" />
+              </label>
+              <label>
+                Comment heading
+                <input id="commentHeading" type="text" />
+              </label>
+              <label>
+                Suggestion heading
+                <input id="suggestionHeading" type="text" />
+              </label>
+            </div>
+            <label class="field">
+              Opening note
+              <input id="overallInput" type="text" />
+            </label>
+            <label class="field">
+              Teacher suggestion
+              <input id="suggestionInput" type="text" />
+            </label>
+            <textarea id="finalText" spellcheck="true"></textarea>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
